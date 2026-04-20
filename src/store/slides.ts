@@ -61,6 +61,7 @@ export const useSlidesStore = defineStore('slides', {
       { name: '暖色复古', id: 'template_6', cover: './imgs/template_6.webp', origin: '社区贡献+官方深度完善优化' },
       { name: '深邃沉稳', id: 'template_7', cover: './imgs/template_7.webp', origin: '社区贡献+官方深度完善优化' },
       { name: '浅蓝小清新', id: 'template_8', cover: './imgs/template_8.webp', origin: '社区贡献+官方深度完善优化' },
+      { name: '季度复盘', id: 'template_9', cover: './imgs/template_9.webp', origin: '官方制作' },
     ], // 模板
   }),
 
