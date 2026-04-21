@@ -122,6 +122,7 @@ declare module 'vue' {
     'IIconParkOutline:SentToBack': typeof import('~icons/icon-park-outline/sent-to-back')['default']
     'IIconParkOutline:slideTwo': typeof import('~icons/icon-park-outline/slide-two')['default']
     'IIconParkOutline:square': typeof import('~icons/icon-park-outline/square')['default']
+    'IIconParkOutline:stickyNoteOne': typeof import('~icons/icon-park-outline/sticky-note-one')['default']
     'IIconParkOutline:stopwatchStart': typeof import('~icons/icon-park-outline/stopwatch-start')['default']
     'IIconParkOutline:strikethrough': typeof import('~icons/icon-park-outline/strikethrough')['default']
     'IIconParkOutline:switch': typeof import('~icons/icon-park-outline/switch')['default']
