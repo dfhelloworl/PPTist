@@ -253,8 +253,7 @@ const saveSection = (e: FocusEvent | KeyboardEvent) => {
 }
 
 const insertAllTemplates = ({ slides, theme }: { slides: Slide[], theme: Partial<SlideTheme> }) => {
-  if (isEmptySlide.value) slidesStore.setSlides(slides, theme)
-  else addSlidesFromData(slides)
+  slidesStore.setSlides(slides, theme)
 }
 
 const contextmenusSection = (el: HTMLElement): ContextmenuItem[] => {
