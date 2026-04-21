@@ -43,7 +43,7 @@ import { ref, onMounted, useTemplateRef } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useSlidesStore } from '@/store'
 import type { Slide, SlideTheme } from '@/types/slides'
-import api from '@/services'
+import { getTemplateData } from '@/templates'
 
 import ThumbnailSlide from '@/views/components/ThumbnailSlide/index.vue'
 import Button from '@/components/Button.vue'
@@ -88,7 +88,7 @@ const insertTemplates = ({ slides, theme }: { slides: Slide[], theme: Partial<Sl
 const changeCatalog = (id: string) => {
   loading.value = true
   activeCatalog.value = id
-  api.getMockData(activeCatalog.value).then(ret => {
+  getTemplateData(activeCatalog.value).then(ret => {
     slides.value = ret.slides
     if (ret.theme) theme.value = ret.theme
 
