@@ -525,7 +525,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@iconify/utils@npm:^3.1.0":
+"@iconify/utils@npm:^3.0.2":
   version: 3.1.0
   resolution: "@iconify/utils@npm:3.1.0"
   dependencies:
@@ -3667,13 +3667,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"obug@npm:^2.1.1":
-  version: 2.1.1
-  resolution: "obug@npm:2.1.1"
-  checksum: 10c0/59dccd7de72a047e08f8649e94c1015ec72f94eefb6ddb57fb4812c4b425a813bc7e7cd30c9aca20db3c59abc3c85cc7a62bb656a968741d770f4e8e02bc2e78
-  languageName: node
-  linkType: hard
-
 "once@npm:^1.3.0":
   version: 1.4.0
   resolution: "once@npm:1.4.0"
@@ -4009,7 +4002,7 @@ __metadata:
     tinycolor2: "npm:^1.6.0"
     tippy.js: "npm:^6.3.7"
     typescript: "npm:~5.3.0"
-    unplugin-icons: "npm:^23.0.1"
+    unplugin-icons: "npm:^22.5.0"
     unplugin-vue-components: "npm:^30.0.0"
     vite: "npm:^5.3.5"
     vue: "npm:^3.5.17"
@@ -5033,20 +5026,22 @@ __metadata:
   languageName: node
   linkType: hard
 
-"unplugin-icons@npm:^23.0.1":
-  version: 23.0.1
-  resolution: "unplugin-icons@npm:23.0.1"
+"unplugin-icons@npm:^22.5.0":
+  version: 22.5.0
+  resolution: "unplugin-icons@npm:22.5.0"
   dependencies:
     "@antfu/install-pkg": "npm:^1.1.0"
-    "@iconify/utils": "npm:^3.1.0"
+    "@iconify/utils": "npm:^3.0.2"
+    debug: "npm:^4.4.3"
     local-pkg: "npm:^1.1.2"
-    obug: "npm:^2.1.1"
-    unplugin: "npm:^2.3.11"
+    unplugin: "npm:^2.3.10"
   peerDependencies:
     "@svgr/core": ">=7.0.0"
     "@svgx/core": ^1.0.1
-    "@vue/compiler-sfc": ^3.0.2
+    "@vue/compiler-sfc": ^3.0.2 || ^2.7.0
     svelte: ^3.0.0 || ^4.0.0 || ^5.0.0
+    vue-template-compiler: ^2.6.12
+    vue-template-es2015-compiler: ^1.9.0
   peerDependenciesMeta:
     "@svgr/core":
       optional: true
@@ -5056,7 +5051,11 @@ __metadata:
       optional: true
     svelte:
       optional: true
-  checksum: 10c0/a4e39f973370989349e9cf8e9b5596ad0bf83e03e2cc79d196a5e063d9ba71bbdd3a7bc24b43be4378c9977e9247275fef3508e93a3023e0d82563ece6e97530
+    vue-template-compiler:
+      optional: true
+    vue-template-es2015-compiler:
+      optional: true
+  checksum: 10c0/94347b1ba2727370b3cd273b5d721a76cd2ce22350455c1744284d1ac5679586ded7197836246c3d45af7da54d11e75f62564be7450d50ecccc693c5a0fc27cb
   languageName: node
   linkType: hard
 
@@ -5095,7 +5094,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"unplugin@npm:^2.3.10, unplugin@npm:^2.3.11":
+"unplugin@npm:^2.3.10":
   version: 2.3.11
   resolution: "unplugin@npm:2.3.11"
   dependencies:

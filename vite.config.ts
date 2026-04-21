@@ -22,7 +22,6 @@ export default defineConfig({
     }),
     Icons({
       compiler: 'vue3',
-      autoInstall: true, 
       customCollections: {
         custom: FileSystemIconLoader('src/assets/icons'),
       },
