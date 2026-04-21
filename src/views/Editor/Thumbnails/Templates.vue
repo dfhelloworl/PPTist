@@ -50,7 +50,7 @@ import Button from '@/components/Button.vue'
 
 const emit = defineEmits<{
   (event: 'select', payload: Slide): void
-  (event: 'selectAll', payload: { slides: Slide[], theme: Partial<SlideTheme> }): void
+  (event: 'selectAll', payload: { slides: Slide[], theme: Partial<SlideTheme>, templateName: string }): void
 }>()
 
 const slidesStore = useSlidesStore()
@@ -80,7 +80,9 @@ const insertTemplate = (slide: Slide) => {
 }
 
 const insertTemplates = ({ slides, theme }: { slides: Slide[], theme: Partial<SlideTheme> }) => {
-  emit('selectAll', { slides, theme })
+  const template = templates.value.find(t => t.id === activeCatalog.value)
+  const templateName = template?.name || '模板'
+  emit('selectAll', { slides, theme, templateName })
 }
 
 const changeCatalog = (id: string) => {

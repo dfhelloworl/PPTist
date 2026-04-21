@@ -10,7 +10,7 @@
         <template #content>
           <Templates 
             @select="slide => { createSlideByTemplate(slide); presetLayoutPopoverVisible = false }"
-            @selectAll="({ slides, theme }) => { insertAllTemplates({ slides, theme }); presetLayoutPopoverVisible = false }"
+            @selectAll="({ slides, theme, templateName }) => { insertAllTemplates({ slides, theme, templateName }); presetLayoutPopoverVisible = false }"
           />
         </template>
         <div class="select-btn"><i-icon-park-outline:down /></div>
@@ -252,8 +252,9 @@ const saveSection = (e: FocusEvent | KeyboardEvent) => {
   mainStore.setDisableHotkeysState(false)
 }
 
-const insertAllTemplates = ({ slides, theme }: { slides: Slide[], theme: Partial<SlideTheme> }) => {
-  slidesStore.setSlides(slides, theme)
+const insertAllTemplates = ({ slides, theme, templateName }: { slides: Slide[], theme: Partial<SlideTheme>, templateName: string }) => {
+  mainStore.setTemplatePreviewData({ slides, theme, templateName })
+  mainStore.setTemplatePreviewDialogState(true)
 }
 
 const contextmenusSection = (el: HTMLElement): ContextmenuItem[] => {
