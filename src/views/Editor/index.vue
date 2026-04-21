@@ -5,12 +5,9 @@
       <Thumbnails class="layout-content-left" />
       <div class="layout-content-center">
         <CanvasTool class="center-top" />
-        <Canvas class="center-body" :style="{ height: `calc(100% - ${isRemarkCollapsed ? 36 : remarkHeight}px)` }" />
+        <Canvas class="center-body" />
         <Remark
           class="center-bottom" 
-          v-model:height="remarkHeight" 
-          @toggleCollapse="handleToggleCollapse"
-          :style="{ height: isRemarkCollapsed ? '36px' : `${remarkHeight}px` }"
         />
       </div>
       <Toolbar class="layout-content-right" />
@@ -116,13 +113,6 @@ const confirmApplyTemplate = () => {
   closeTemplatePreviewDialog()
 }
 
-const remarkHeight = ref(150)
-const isRemarkCollapsed = ref(false)
-
-const handleToggleCollapse = (collapsed: boolean) => {
-  isRemarkCollapsed.value = collapsed
-}
-
 useGlobalHotkey()
 usePasteEvent()
 </script>
@@ -130,12 +120,16 @@ usePasteEvent()
 <style lang="scss" scoped>
 .pptist-editor {
   height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 .layout-header {
   height: 40px;
+  flex-shrink: 0;
 }
 .layout-content {
-  height: calc(100% - 40px);
+  flex: 1;
+  min-height: 0;
   display: flex;
 }
 .layout-content-left {
@@ -144,7 +138,9 @@ usePasteEvent()
   flex-shrink: 0;
 }
 .layout-content-center {
-  width: calc(100% - 160px - 260px);
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
   display: flex;
   flex-direction: column;
 
@@ -153,7 +149,9 @@ usePasteEvent()
     flex-shrink: 0;
   }
   .center-body {
-    flex-shrink: 0;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
   }
   .center-bottom {
     flex-shrink: 0;
@@ -162,5 +160,6 @@ usePasteEvent()
 .layout-content-right {
   width: 260px;
   height: 100%;
+  flex-shrink: 0;
 }
 </style>
