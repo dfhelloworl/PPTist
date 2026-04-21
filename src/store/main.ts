@@ -7,6 +7,12 @@ import { type TextAttrs, defaultRichTextAttrs } from '@/utils/prosemirror/utils'
 
 import { useSlidesStore } from './slides'
 
+export interface TemplatePreviewData {
+  slides: unknown[]
+  theme: unknown
+  templateName: string
+}
+
 export interface MainState {
   activeElementIdList: string[]
   handleElementId: string
@@ -39,6 +45,8 @@ export interface MainState {
   showMarkupPanel: boolean
   showImageLibPanel: boolean
   showAIPPTDialog: boolean | 'running'
+  showTemplatePreviewDialog: boolean
+  templatePreviewData: TemplatePreviewData | null
 }
 
 const nanoid = customAlphabet('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz')
@@ -77,6 +85,8 @@ export const useMainStore = defineStore('main', {
     showMarkupPanel: false, // 打开类型标注面板
     showImageLibPanel: false, // 打开图片库面板
     showAIPPTDialog: false, // 打开AIPPT创建窗口
+    showTemplatePreviewDialog: false, // 打开模板预览弹窗
+    templatePreviewData: null, // 模板预览数据
   }),
 
   getters: {
@@ -217,6 +227,14 @@ export const useMainStore = defineStore('main', {
 
     setAIPPTDialogState(show: boolean | 'running') {
       this.showAIPPTDialog = show
+    },
+
+    setTemplatePreviewDialogState(show: boolean) {
+      this.showTemplatePreviewDialog = show
+    },
+
+    setTemplatePreviewData(data: TemplatePreviewData | null) {
+      this.templatePreviewData = data
     },
   },
 })

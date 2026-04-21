@@ -42,6 +42,20 @@
   >
     <AIPPTDialog />
   </Modal>
+
+  <Modal
+    :visible="showTemplatePreviewDialog" 
+    :width="800"
+    @closed="closeTemplatePreviewDialog()"
+  >
+    <TemplatePreviewDialog
+      v-if="templatePreviewData"
+      :slides="templatePreviewData.slides as any"
+      :templateName="templatePreviewData.templateName as string"
+      @cancel="closeTemplatePreviewDialog()"
+      @confirm="confirmApplyTemplate()"
+    />
+  </Modal>
 </template>
 
 <script lang="ts" setup>
@@ -65,9 +79,13 @@ import SymbolPanel from './SymbolPanel.vue'
 import MarkupPanel from './MarkupPanel.vue'
 import ImageLibPanel from './ImageLibPanel.vue'
 import AIPPTDialog from './AIPPTDialog.vue'
+import TemplatePreviewDialog from './TemplatePreviewDialog.vue'
 import Modal from '@/components/Modal.vue'
 
+import { useSlidesStore } from '@/store'
+
 const mainStore = useMainStore()
+const slidesStore = useSlidesStore()
 const {
   dialogForExport,
   showSelectPanel,
@@ -77,10 +95,25 @@ const {
   showMarkupPanel,
   showImageLibPanel,
   showAIPPTDialog,
+  showTemplatePreviewDialog,
+  templatePreviewData,
 } = storeToRefs(mainStore)
 
 const closeExportDialog = () => mainStore.setDialogForExport('')
 const closeAIPPTDialog = () => mainStore.setAIPPTDialogState(false)
+
+const closeTemplatePreviewDialog = () => {
+  mainStore.setTemplatePreviewDialogState(false)
+  mainStore.setTemplatePreviewData(null)
+}
+
+const confirmApplyTemplate = () => {
+  if (templatePreviewData.value) {
+    const { slides, theme } = templatePreviewData.value
+    slidesStore.setSlides(slides as any, theme as any)
+  }
+  closeTemplatePreviewDialog()
+}
 
 const remarkHeight = ref(40)
 
