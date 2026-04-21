@@ -1,22 +1,26 @@
 <template>
-  <div class="remark" :class="{ 'collapsed': isCollapsed }">
+  <div class="remark">
     <div class="header">
       <div class="header-left">
         <span class="title">演讲者备注</span>
         <span class="slide-info">第 {{ slideIndex + 1 }} / {{ slidesLength }} 页</span>
       </div>
       <div class="header-right">
-        <div 
-          class="resize-handler"
-          @mousedown="$event => resize($event)"
-        ></div>
         <div class="toggle-btn" @click="toggleCollapse">
           <i-icon-park-outline:up class="toggle-icon" v-if="isCollapsed" />
           <i-icon-park-outline:down class="toggle-icon" v-else />
         </div>
       </div>
     </div>
-    <div class="content" v-show="!isCollapsed">
+    <div 
+      class="content" 
+      v-show="!isCollapsed"
+      :style="{ height: `${contentHeight}px` }"
+    >
+      <div 
+        class="resize-handler"
+        @mousedown="$event => resize($event)"
+      ></div>
       <Editor
         :value="remark"
         ref="editorRef"
@@ -33,20 +37,16 @@ import { useSlidesStore } from '@/store'
 
 import Editor from './Editor.vue'
 
-const props = defineProps<{
-  height: number
-}>()
-
-const emit = defineEmits<{
-  (event: 'update:height', payload: number): void
-  (event: 'toggleCollapse', payload: boolean): void
-}>()
-
 const slidesStore = useSlidesStore()
 const { currentSlide, slideIndex, slides } = storeToRefs(slidesStore)
 
+const HEADER_HEIGHT = 36
+const MIN_CONTENT_HEIGHT = 80
+const MAX_CONTENT_HEIGHT = 360
+const DEFAULT_CONTENT_HEIGHT = 150
+
 const isCollapsed = ref(false)
-const previousHeight = ref(props.height)
+const contentHeight = ref(DEFAULT_CONTENT_HEIGHT)
 
 const editorRef = useTemplateRef<InstanceType<typeof Editor>>('editorRef')
 
@@ -67,21 +67,13 @@ const handleInput = (content: string) => {
 }
 
 const toggleCollapse = () => {
-  if (isCollapsed.value) {
-    isCollapsed.value = false
-    emit('toggleCollapse', false)
-    emit('update:height', previousHeight.value)
-  } else {
-    isCollapsed.value = true
-    previousHeight.value = props.height
-    emit('toggleCollapse', true)
-  }
+  isCollapsed.value = !isCollapsed.value
 }
 
 const resize = (e: MouseEvent) => {
   let isMouseDown = true
   const startPageY = e.pageY
-  const originHeight = props.height
+  const originHeight = contentHeight.value
 
   document.onmousemove = e => {
     if (!isMouseDown) return
@@ -91,10 +83,10 @@ const resize = (e: MouseEvent) => {
     const moveY = currentPageY - startPageY
     let newHeight = -moveY + originHeight
 
-    if (newHeight < 80) newHeight = 80
-    if (newHeight > 360) newHeight = 360
+    if (newHeight < MIN_CONTENT_HEIGHT) newHeight = MIN_CONTENT_HEIGHT
+    if (newHeight > MAX_CONTENT_HEIGHT) newHeight = MAX_CONTENT_HEIGHT
 
-    emit('update:height', newHeight)
+    contentHeight.value = newHeight
   }
 
   document.onmouseup = () => {
@@ -111,7 +103,7 @@ const resize = (e: MouseEvent) => {
   border-top: 1px solid $borderColor;
   display: flex;
   flex-direction: column;
-  height: 100%;
+  flex-shrink: 0;
 }
 .header {
   height: 36px;
@@ -122,7 +114,7 @@ const resize = (e: MouseEvent) => {
   align-items: center;
   background-color: #f5f5f5;
   border-bottom: 1px solid $borderColor;
-  position: relative;
+  flex-shrink: 0;
   .header-left {
     display: flex;
     align-items: center;
@@ -141,15 +133,6 @@ const resize = (e: MouseEvent) => {
     align-items: center;
   }
 }
-.resize-handler {
-  height: 7px;
-  position: absolute;
-  top: -3px;
-  left: 0;
-  right: 60px;
-  cursor: n-resize;
-  z-index: 2;
-}
 .toggle-btn {
   width: 24px;
   height: 24px;
@@ -158,6 +141,7 @@ const resize = (e: MouseEvent) => {
   align-items: center;
   cursor: pointer;
   color: #666;
+  flex-shrink: 0;
   &:hover {
     color: #333;
     background-color: rgba(0, 0, 0, 0.05);
@@ -168,15 +152,18 @@ const resize = (e: MouseEvent) => {
   }
 }
 .content {
-  flex: 1;
+  position: relative;
+  flex-shrink: 0;
   min-height: 0;
   overflow: hidden;
 }
-
-.remark.collapsed {
-  height: auto;
-  .header {
-    border-bottom: none;
-  }
+.resize-handler {
+  height: 7px;
+  position: absolute;
+  top: -3px;
+  left: 0;
+  right: 0;
+  cursor: n-resize;
+  z-index: 2;
 }
 </style>
