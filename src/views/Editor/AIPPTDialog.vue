@@ -128,6 +128,7 @@ import type { Slide, SlideTheme } from '@/types/slides'
 import message from '@/utils/message'
 import { decrypt } from '@/utils/crypto'
 import { useMainStore, useSlidesStore } from '@/store'
+import { getTemplateData } from '@/templates'
 import Input from '@/components/Input.vue'
 import Button from '@/components/Button.vue'
 import Select from '@/components/Select.vue'
@@ -250,7 +251,7 @@ const createPPT = async (template?: { slides: Slide[], theme: SlideTheme }) => {
   }
 
   let templateData = template
-  if (!templateData) templateData = await api.getMockData(selectedTemplate.value)
+  if (!templateData) templateData = await getTemplateData(selectedTemplate.value)
   const templateSlides: Slide[] = templateData!.slides
   const templateTheme: SlideTheme = templateData!.theme
 
