@@ -5,11 +5,12 @@
       <Thumbnails class="layout-content-left" />
       <div class="layout-content-center">
         <CanvasTool class="center-top" />
-        <Canvas class="center-body" :style="{ height: `calc(100% - ${remarkHeight + 40}px)` }" />
+        <Canvas class="center-body" :style="{ height: `calc(100% - ${isRemarkCollapsed ? 36 : remarkHeight}px)` }" />
         <Remark
           class="center-bottom" 
           v-model:height="remarkHeight" 
-          :style="{ height: `${remarkHeight}px` }"
+          @toggleCollapse="handleToggleCollapse"
+          :style="{ height: isRemarkCollapsed ? '36px' : `${remarkHeight}px` }"
         />
       </div>
       <Toolbar class="layout-content-right" />
@@ -115,7 +116,12 @@ const confirmApplyTemplate = () => {
   closeTemplatePreviewDialog()
 }
 
-const remarkHeight = ref(40)
+const remarkHeight = ref(150)
+const isRemarkCollapsed = ref(false)
+
+const handleToggleCollapse = (collapsed: boolean) => {
+  isRemarkCollapsed.value = collapsed
+}
 
 useGlobalHotkey()
 usePasteEvent()
@@ -139,9 +145,18 @@ usePasteEvent()
 }
 .layout-content-center {
   width: calc(100% - 160px - 260px);
+  display: flex;
+  flex-direction: column;
 
   .center-top {
     height: 40px;
+    flex-shrink: 0;
+  }
+  .center-body {
+    flex-shrink: 0;
+  }
+  .center-bottom {
+    flex-shrink: 0;
   }
 }
 .layout-content-right {
